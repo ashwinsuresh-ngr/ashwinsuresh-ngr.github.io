@@ -1,5 +1,5 @@
 Title: Klow Studio: Build Workflows by Connecting Boxes
-Date: 2026-11-10
+Date: 2026-12-09
 Category: Automation
 Tags: klow-studio, workflow-automation, low-code, n8n, ai-agent, telegram, mongodb, vercel
 Summary: Klow Studio is a low-code workflow builder, comparable to n8n, where you connect triggers and steps on a canvas. This post covers its triggers, nodes, built-in AI agents, credential handling, real-world examples and how to get started.

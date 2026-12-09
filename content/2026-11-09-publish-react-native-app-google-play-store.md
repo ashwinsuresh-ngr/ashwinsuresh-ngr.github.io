@@ -1,5 +1,5 @@
 Title: How to Publish a React Native App on the Google Play Store: A Complete Step-by-Step Guide
-Date: 2026-11-10
+Date: 2026-12-09
 Category: Mobile Development
 Tags: react-native, android, google-play, play-console, app-release, mobile
 Summary: A step-by-step guide to publishing a React Native app on Google Play, covering developer account verification, app signing, AAB builds, store listing, policy declarations, testing tracks, production release, updates and post-launch maintenance.
