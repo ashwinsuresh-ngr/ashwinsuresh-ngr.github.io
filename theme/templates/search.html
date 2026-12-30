@@ -1,26 +1,67 @@
-{% if PLUGINS and ('tipue_search' in PLUGINS or 'pelican.plugins.tipue_search' in PLUGINS) %}
-{% extends 'base.html' %}
-{% block title %}{{ _('Search') }} - {{ SITENAME|striptags }}{% endblock title %}
+{% extends "base.html" %}
+{% block title %} &ndash; {{ _('Search') }}{% endblock %}
 {% block content %}
-
-<article class="single">
-  <header>
-    <h1 id="categories">{{ _('Search Results') }}</h1>
-  </header>
-  <div id="tipue_search_content"></div>
-</article>
-{% endblock content %} {% block additional_js %}
-<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/tipuesearch/jquery.min.js"></script>
-<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/tipuesearch/tipuesearch.min.js"></script>
-<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/tipuesearch/tipuesearch_set.min.js"></script>
-<script src="{{ SITEURL }}/tipuesearch_content.js"></script>
-<script>
-  $(document).ready(function () {
-    $("#tipue_search_input").tipuesearch({
-      show: 10,
-      mode: "json",
-      contentLocation: "{{ SITEURL }}/tipuesearch_content.js",
-    });
-  });
+<section class="container narrow page-head">
+  <span class="eyebrow">Find</span>
+  <h1>{{ _('Search') }}</h1>
+  <form class="big-search" id="search-form" action="{{ SITEURL }}/search.html" method="get" role="search">
+    <input type="search" id="search-input" name="q" placeholder="Search articles by title, topic or tag..." autocomplete="off" autofocus>
+    <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </form>
+  <p class="search-status" id="search-status"></p>
+</section>
+<section class="container narrow">
+  <div class="row-list" id="search-results"></div>
+</section>
+{% endblock %}
+{% block additional_js %}
+<script id="search-data" type="application/json">
+[
+{%- for article in articles %}
+{{ {
+  'title': article.title | striptags,
+  'url': SITEURL ~ '/' ~ article.url,
+  'category': article.category | string,
+  'tags': (article.tags | map('string') | list) if article.tags else [],
+  'date': article.date.strftime('%b %-d, %Y'),
+  'summary': article.summary | striptags | truncate(200)
+} | tojson }}{{ ',' if not loop.last }}
+{%- endfor %}
+]
 </script>
-{% endblock %} {% endif %}
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('search-data').textContent);
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  var status = document.getElementById('search-status');
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function run(q) {
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    results.innerHTML = '';
+    if (!terms.length) { status.textContent = data.length + ' articles. Type to search.'; return; }
+    var hits = data.filter(function (a) {
+      var hay = (a.title + ' ' + a.category + ' ' + a.tags.join(' ') + ' ' + a.summary).toLowerCase();
+      return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+    });
+    status.textContent = hits.length + (hits.length === 1 ? ' result' : ' results') + ' for "' + q + '"';
+    results.innerHTML = hits.map(function (a) {
+      return '<article class="row-item"><div class="row-meta"><span class="pill pill-inline">' + esc(a.category) +
+        '</span><span>' + esc(a.date) + '</span></div><h3 class="row-title"><a href="' + esc(a.url) + '">' +
+        esc(a.title) + '</a></h3><p class="row-summary">' + esc(a.summary) + '</p></article>';
+    }).join('');
+  }
+
+  var initial = new URLSearchParams(window.location.search).get('q') || '';
+  input.value = initial;
+  run(initial);
+  input.addEventListener('input', function () { run(input.value); });
+})();
+</script>
+{% endblock %}

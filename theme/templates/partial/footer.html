@@ -1,7 +1,17 @@
-<footer>
-  {% if CC_LICENSE %}
-    {% include "partial/cc_license.html" %}
-  {% else %}
-    {% include "partial/copyright.html" %}
-  {% endif %}
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p class="copyright">&copy; {{ COPYRIGHT_YEAR }} {{ COPYRIGHT_NAME }}. Built with <a href="https://getpelican.com" target="_blank" rel="noopener">Pelican</a>.</p>
+    {% if SOCIAL %}
+    {% set solid = ['at', 'envelope', 'mailbox', 'rss'] %}
+    <ul class="social">
+      {% for name, link in SOCIAL %}
+      <li>
+        <a class="sc-{{ name }}" href="{{ link }}" target="_blank" rel="noopener me" aria-label="{{ name }}">
+          <i class="{% if name in solid %}fa-solid{% else %}fa-brands{% endif %} fa-{{ name }}"></i>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
 </footer>

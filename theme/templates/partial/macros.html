@@ -1,0 +1,48 @@
+{% macro read_time(article) -%}
+  {{- [1, ((article.content | striptags | wordcount) / 200) | round(0, 'ceil') | int] | max -}}
+{%- endmacro %}
+
+{% macro cover_icon(category) -%}
+  {%- set icons = {
+    'GenAI': 'fa-solid fa-microchip',
+    'Generative AI': 'fa-solid fa-microchip',
+    'AI': 'fa-solid fa-microchip',
+    'Python': 'fa-brands fa-python',
+    'DevOps': 'fa-solid fa-server',
+    'MCP': 'fa-solid fa-plug',
+    'Mobile Development': 'fa-solid fa-mobile-screen',
+    'Automation': 'fa-solid fa-gears',
+    'Tools & Productivity': 'fa-solid fa-wand-magic-sparkles',
+    'Announcement': 'fa-solid fa-feather'
+  } -%}
+  {{- icons[category | string] if (category | string) in icons else 'fa-solid fa-layer-group' -}}
+{%- endmacro %}
+
+{% macro article_card(article) -%}
+<article class="card">
+  <a class="card-cover" href="{{ SITEURL }}/{{ article.url }}" tabindex="-1" aria-hidden="true">
+    <i class="{{ cover_icon(article.category) }}"></i>
+  </a>
+  <a class="pill" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+  <div class="card-body">
+    <h3 class="card-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+    <div class="card-meta">
+      <span><i class="fa-solid fa-calendar"></i> {{ article.date.strftime('%b %-d, %Y') }}</span>
+      <span><i class="fa-solid fa-clock"></i> {{ read_time(article) }} min read</span>
+      <a class="card-go" href="{{ SITEURL }}/{{ article.url }}" aria-label="Read {{ article.title | striptags | e }}"><i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro article_row(article) -%}
+<article class="row-item">
+  <div class="row-meta">
+    <a class="pill pill-inline" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+    <span>{{ article.date.strftime('%b %-d, %Y') }}</span>
+    <span>{{ read_time(article) }} min read</span>
+  </div>
+  <h3 class="row-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+  <p class="row-summary">{{ article.summary | striptags | truncate(220) }}</p>
+</article>
+{%- endmacro %}

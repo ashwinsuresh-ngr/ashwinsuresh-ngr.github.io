@@ -36,7 +36,7 @@ Pushes to `main` automatically trigger a GitHub Actions workflow that builds and
 content/          # Blog posts and pages (Markdown)
 content/images/   # Static images
 content/pages/    # Static pages (e.g., About)
-theme/            # Custom Pelican theme (Flex-based)
+theme/            # Custom dark Grey & Gold Pelican theme (edit style.less, then run: node_modules/.bin/lessc --compress theme/static/stylesheet/style.less theme/static/stylesheet/style.min.css)
 pelicanconf.py    # Development config
 publishconf.py    # Production config
 ```

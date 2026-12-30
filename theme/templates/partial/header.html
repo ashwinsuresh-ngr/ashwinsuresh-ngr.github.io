@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="{{ SITEURL }}/" aria-label="{{ SITETITLE }} home">
+      <span class="brand-mark">{{ SITE_MONOGRAM }}</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ AUTHOR }}</span>
+        <span class="brand-sub">{{ SITESUBTITLE }}</span>
+      </span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+    <div class="nav-wrap">
+      <nav class="main-nav" aria-label="Main">
+        <a href="{{ SITEURL }}/index.html" class="{% if output_file == 'index.html' %}active{% endif %}"><i class="fa-solid fa-pen-nib"></i> Writing</a>
+        <a href="{{ SITEURL }}/search.html" class="{% if output_file == 'search.html' %}active{% endif %}"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+        <a href="{{ SITEURL }}/archives.html" class="{% if output_file == 'archives.html' %}active{% endif %}"><i class="fa-solid fa-box-archive"></i> Archives</a>
+        <a href="{{ SITEURL }}/categories.html" class="{% if output_file == 'categories.html' %}active{% endif %}"><i class="fa-solid fa-table-cells-large"></i> Categories</a>
+        {% for p in pages %}
+        <a href="{{ SITEURL }}/{{ p.url }}" class="{% if output_file == p.save_as %}active{% endif %}"><i class="fa-solid fa-circle-info"></i> {{ p.title }}</a>
+        {% endfor %}
+      </nav>
+      <form class="header-search" action="{{ SITEURL }}/search.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search articles..." aria-label="Search articles">
+        <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+    </div>
+  </div>
+</header>

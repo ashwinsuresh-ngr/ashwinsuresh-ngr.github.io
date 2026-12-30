@@ -2,16 +2,17 @@ AUTHOR = 'Ashwin S'
 SITENAME = 'Ashwin'
 SITETITLE = 'Ashwin'
 SITESUBTITLE = 'AI & GenAI Builder'
+# Home page hero
+SITE_MONOGRAM = 'AS'
+HERO_BADGE = 'Welcome to my Tech Blog'
+HERO_TAGLINE = 'GenAI, LLMs, Python, Azure & Agentic AI notes.'
+HERO_TEXT = 'Explore my technical notes, tutorials and insights on GenAI, LLMs, Python, Azure and more...'
+HERO_BOOKS = ('Python', 'LLMs', 'Azure', 'RAG', 'AI Agents')
 SITEURL = ""
 PATH = "content"
 TIMEZONE = 'Asia/Kolkata'
 DEFAULT_LANG = 'en'
 THEME = 'theme'
-
-# Force light theme - disable dark mode
-THEME_COLOR = 'light'
-THEME_COLOR_AUTO_DETECT_BROWSER_PREFERENCE = False
-THEME_COLOR_ENABLE_USER_OVERRIDE = False
 
 # Disable URL hash fragments in article links
 DISABLE_URL_HASH = True
@@ -20,14 +21,12 @@ DISABLE_URL_HASH = True
 COPYRIGHT_YEAR = 2026
 COPYRIGHT_NAME = 'Ashwin S'
 
-# Dark mode support
-THEME_COLOR_AUTO_DETECT_BROWSER_PREFERENCE = True
-THEME_COLOR_ENABLE_USER_OVERRIDE = True
+# Syntax highlighting (the theme is dark only)
+PYGMENTS_STYLE = 'native'
 
-# Syntax highlighting
-PYGMENTS_STYLE = 'github'  # Light mode
-PYGMENTS_STYLE_DARK = 'native'  # Dark mode
-
+# Search page is rendered from the theme (client-side search)
+DIRECT_TEMPLATES = ['index', 'tags', 'categories', 'authors', 'archives', 'search']
+SEARCH_SAVE_AS = 'search.html'
 # Static files
 STATIC_PATHS = ['images']
 SITELOGO = '/images/ashwins.jpeg'

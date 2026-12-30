@@ -16,7 +16,3 @@ CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
 DELETE_OUTPUT_DIRECTORY = True
 
-# Force light theme - no dark mode
-THEME_COLOR = 'light'
-THEME_COLOR_AUTO_DETECT_BROWSER_PREFERENCE = False
-THEME_COLOR_ENABLE_USER_OVERRIDE = False

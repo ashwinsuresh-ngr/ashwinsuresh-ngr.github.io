@@ -1,27 +1,22 @@
 {% extends "base.html" %}
-
 {% block title %} &ndash; {{ _('Archives') }}{% endblock %}
-
 {% block content %}
-<article class="single">
-  <header>
-    <h1 id="archives">{{ _('Archives') }}</h1>
-  </header>
-  <div>
-    <dl>
-      {% set previous_date = False %}
-
-      {% for article in dates %}
-        {% if article.locale_date != previous_date %}
-          {% set previous_date = article.locale_date %}
-          <dt>{{ article.locale_date }}</dt>
-        {% endif %}
-
-        <dd>
-          <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-        </dd>
-      {% endfor %}
-    </dl>
-  </div>
-</article>
+<section class="container narrow page-head">
+  <span class="eyebrow">Timeline</span>
+  <h1 id="archives">{{ _('Archives') }}</h1>
+</section>
+<section class="container narrow">
+  {% for year, year_articles in dates | groupby('date.year') | reverse %}
+  <h2 class="archive-year">{{ year }}</h2>
+  <ul class="archive-list">
+    {% for article in year_articles %}
+    <li>
+      <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%b %-d') }}</time>
+      <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+      <a class="pill pill-inline" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
 {% endblock %}

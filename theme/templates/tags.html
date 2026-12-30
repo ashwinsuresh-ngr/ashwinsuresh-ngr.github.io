@@ -1,18 +1,15 @@
 {% extends "base.html" %}
-
 {% block title %} &ndash; {{ _('Tags') }}{% endblock %}
-
 {% block content %}
-<article class="single">
-  <header>
-    <h1 id="tags">{{ _('Tags') }}</h1>
-  </header>
-  <div>
-    <ul class="list">
-      {%- for tag, articles in tags|sort %}
-          <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a> ({{ articles|count }})</li>
-      {% endfor %}
-    </ul>
-  </div>
-</article>
+<section class="container narrow page-head">
+  <span class="eyebrow">Browse</span>
+  <h1 id="tags">{{ _('Tags') }}</h1>
+</section>
+<section class="container narrow">
+  <ul class="chip-list">
+    {% for tag, articles in tags | sort %}
+    <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }} <span>{{ articles | count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}

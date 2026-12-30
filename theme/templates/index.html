@@ -1,30 +1,101 @@
 {% extends "base.html" %}
-
+{% from "partial/macros.html" import article_card, article_row, read_time, cover_icon with context %}
 {% block content %}
-<div class="blog-feed">
-  {% for article in articles_page.object_list %}
-  <div class="feed-item">
-    <div class="feed-meta">
-      <a class="feed-category" href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
-      <span class="feed-date">{{ article.locale_date }}</span>
+{% set is_home = category is not defined and tag is not defined and author is not defined and articles_page.number == 1 %}
+{% if is_home %}
+{% set featured = articles[0] %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> {{ HERO_BADGE }}</span>
+      <h1 class="hero-title">{{ AUTHOR }}</h1>
+      <p class="hero-tagline">{{ HERO_TAGLINE }}</p>
+      <p class="hero-text">{{ HERO_TEXT }}</p>
+      <a class="btn-gold" href="#recent">Explore My Writing <i class="fa-solid fa-arrow-right"></i></a>
     </div>
-    <h2 class="feed-title">
-      <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-    </h2>
-    <p class="feed-summary">{{ article.summary | striptags | truncate(280) }}</p>
-    <div class="feed-footer">
-      {% if article.tags %}
-      <div class="feed-tags">
-        {% for tag in article.tags[:3] %}
-        <span class="feed-tag">#{{ tag }}</span>
+    <div class="hero-art" aria-hidden="true">
+      <div class="float-icon fi-1"><i class="fa-brands fa-python"></i></div>
+      <div class="float-icon fi-2"><i class="fa-brands fa-microsoft"></i></div>
+      <div class="float-icon fi-3"><i class="fa-brands fa-github"></i></div>
+      <div class="chip">
+        <span class="chip-glow"></span>
+        <i class="fa-solid fa-microchip"></i>
+        <span class="chip-label">GenAI</span>
+      </div>
+      <div class="books">
+        {% for b in HERO_BOOKS %}
+        <span class="book book-{{ loop.index }}">{{ b }}</span>
         {% endfor %}
       </div>
-      {% endif %}
-      <a class="feed-readmore" href="{{ SITEURL }}/{{ article.url }}">Read more →</a>
     </div>
   </div>
-  {% endfor %}
-</div>
+</section>
 
-{% include "partial/pagination.html" %}
+<section class="container feature-row">
+  <a class="featured" href="{{ SITEURL }}/{{ featured.url }}">
+    <div class="featured-copy">
+      <span class="featured-label"><i class="fa-solid fa-star"></i> Featured Writing</span>
+      <h2>{{ featured.title }}</h2>
+      <p>{{ featured.summary | striptags | truncate(170) }}</p>
+      <div class="featured-meta">
+        <span><i class="fa-solid fa-calendar"></i> {{ featured.date.strftime('%b %-d, %Y') }}</span>
+        <span><i class="fa-solid fa-clock"></i> {{ read_time(featured) }} min read</span>
+        <span><i class="fa-solid fa-tag"></i> {{ featured.category }}</span>
+      </div>
+    </div>
+    <div class="featured-art"><i class="{{ cover_icon(featured.category) }}"></i></div>
+  </a>
+  <div class="stat-card">
+    <i class="fa-solid fa-chart-simple"></i>
+    <div class="stat-number">{{ articles | length }}</div>
+    <div class="stat-label">Published Notes</div>
+    <div class="stat-foot">Learn <b>&middot;</b> Build <b>&middot;</b> Grow</div>
+  </div>
+</section>
+
+<section class="container" id="recent">
+  <div class="section-head">
+    <h2>Recent Articles</h2>
+    <a href="{{ SITEURL }}/archives.html">View All Articles <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="card-grid">
+    {% for article in articles_page.object_list[1:5] %}
+    {{ article_card(article) }}
+    {% endfor %}
+  </div>
+</section>
+
+{% if articles_page.object_list | length > 5 %}
+<section class="container">
+  <div class="section-head"><h2>More Articles</h2></div>
+  <div class="row-list">
+    {% for article in articles_page.object_list[5:] %}
+    {{ article_row(article) }}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% else %}
+<section class="container page-head">
+  {% if category is defined %}
+  <span class="eyebrow">Category</span><h1>{{ category }}</h1>
+  {% elif tag is defined %}
+  <span class="eyebrow">Tag</span><h1>{{ tag }}</h1>
+  {% elif author is defined %}
+  <span class="eyebrow">Author</span><h1>{{ author }}</h1>
+  {% else %}
+  <span class="eyebrow">Writing</span><h1>All Articles</h1>
+  {% endif %}
+</section>
+<section class="container">
+  <div class="card-grid">
+    {% for article in articles_page.object_list %}
+    {{ article_card(article) }}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+<div class="container">
+  {% include "partial/pagination.html" %}
+</div>
 {% endblock %}
